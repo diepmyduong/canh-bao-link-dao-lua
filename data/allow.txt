@@ -1,0 +1,12 @@
+# Tên miền KHÔNG BAO GIỜ bị chặn (gỡ nhầm). Mỗi dòng một tên miền; chặn cả tên miền con.
+apple.com
+microsoft.com
+github.com
+githubusercontent.com
+cloudflare.com
+amazonaws.com
+googleapis.com
+gstatic.com
+zalo.vn
+zaloapp.com
+fbcdn.net

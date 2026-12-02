@@ -1,0 +1,3 @@
+# Tên miền lừa đảo thêm tay (đã kiểm chứng). Mỗi dòng một tên miền.
+dichvucong.dancuquocgia.com
+evnquocgia.com

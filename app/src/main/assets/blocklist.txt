@@ -1,0 +1,4 @@
+# Tên miền lừa đảo đã được báo chí / cơ quan chức năng cảnh báo.
+# Mỗi dòng một tên miền. Chặn cả tên miền con.
+dichvucong.dancuquocgia.com
+evnquocgia.com

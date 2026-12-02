@@ -1,0 +1,55 @@
+name: Săn link lừa đảo
+on:
+  schedule:
+    - cron: '17 */3 * * *'   # 3 giờ một lần
+  issues:
+    types: [opened, labeled]
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+  models: read
+concurrency:
+  group: hunt
+  cancel-in-progress: false
+jobs:
+  hunt:
+    if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'bao-cao')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install cryptography
+      - name: Lấy dữ liệu lần chạy trước
+        run: |
+          mkdir -p out
+          if git fetch -q origin data:data 2>/dev/null; then git --work-tree=out checkout data -- . && git reset -q; fi
+          ls -la out
+      - name: Thu thập, săn và xác minh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Khi chạy vì có báo cáo mới: chỉ xử lý báo cáo cho nhanh
+          SKIP_CT: ${{ github.event_name == 'issues' && '1' || '0' }}
+          SKIP_NRD: ${{ github.event_name == 'issues' && '1' || '0' }}
+        run: python pipeline/run.py out
+      - name: Đăng dữ liệu lên nhánh data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp pipeline/DATA_README.md out/README.md
+          cd out
+          git init -q && git checkout -q -b data
+          git add -A
+          git -c user.name="canhbaolink-bot" -c user.email="bot@users.noreply.github.com" commit -qm "Cập nhật dữ liệu $(date -u +%FT%H:%MZ)"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
+      - name: Tóm tắt
+        run: |
+          echo '## Kết quả' >> $GITHUB_STEP_SUMMARY
+          echo '```json' >> $GITHUB_STEP_SUMMARY
+          cat out/stats.json >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          cat out/review.md >> $GITHUB_STEP_SUMMARY

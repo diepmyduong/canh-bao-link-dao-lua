@@ -1,0 +1,27 @@
+name: Báo cáo link lừa đảo
+description: Gửi đường link nghi lừa đảo. Hệ thống AI sẽ kiểm tra và trả lời trong ít phút.
+title: "Báo cáo: "
+labels: ["bao-cao"]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Đường link
+      placeholder: vd vneid-capnhat.top/xac-thuc
+    validations:
+      required: true
+  - type: dropdown
+    id: kenh
+    attributes:
+      label: Nhận qua
+      options: [Tin nhắn SMS, Zalo, Facebook / Messenger, Cuộc gọi, Email, Mã QR, Khác]
+  - type: dropdown
+    id: gia-danh
+    attributes:
+      label: Kẻ gian giả danh
+      options: [Ngân hàng, Công an / VNeID, Cơ quan thuế, Điện lực (EVN), Phạt nguội / CSGT, Sàn mua sắm, Nhà mạng, Bảo hiểm xã hội, Khác]
+  - type: textarea
+    id: mo-ta
+    attributes:
+      label: Mô tả ngắn
+      description: KHÔNG ghi mật khẩu, mã OTP, số tài khoản.

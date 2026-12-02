@@ -1,0 +1,36 @@
+{
+  "official": {
+    "vietcombank.com.vn": "Vietcombank", "vietinbank.vn": "VietinBank", "bidv.com.vn": "BIDV", "agribank.com.vn": "Agribank",
+    "techcombank.com": "Techcombank", "techcombank.com.vn": "Techcombank", "mbbank.com.vn": "MB Bank", "acb.com.vn": "ACB",
+    "tpb.vn": "TPBank", "vpbank.com.vn": "VPBank", "sacombank.com.vn": "Sacombank", "hdbank.com.vn": "HDBank",
+    "shb.com.vn": "SHB", "vib.com.vn": "VIB", "ocb.com.vn": "OCB", "msb.com.vn": "MSB", "seabank.com.vn": "SeABank",
+    "eximbank.com.vn": "Eximbank", "lpbank.com.vn": "LPBank", "momo.vn": "MoMo", "zalopay.vn": "ZaloPay", "vnpay.vn": "VNPAY",
+    "csgt.vn": "Cục CSGT", "evn.com.vn": "EVN", "evnspc.vn": "EVN miền Nam", "evnhcmc.vn": "EVN TP.HCM", "evnhanoi.vn": "EVN Hà Nội",
+    "evncpc.vn": "EVN miền Trung", "evnnpc.vn": "EVN miền Bắc", "vnpost.vn": "VNPost", "viettel.vn": "Viettel",
+    "viettel.com.vn": "Viettel", "viettelpost.com.vn": "Viettel Post", "viettelmoney.vn": "Viettel Money",
+    "vinaphone.com.vn": "VinaPhone", "mobifone.vn": "MobiFone", "shopee.vn": "Shopee", "shopeefood.vn": "ShopeeFood",
+    "lazada.vn": "Lazada", "tiki.vn": "Tiki", "zalo.me": "Zalo", "google.com": "Google", "facebook.com": "Facebook",
+    "youtube.com": "YouTube", "tinnhiemmang.vn": "Tín nhiệm mạng", "chongluadao.vn": "Chống Lừa Đảo", "gov.vn": "Cơ quan nhà nước"
+  },
+  "brands": ["vietcombank","vietinbank","agribank","techcombank","mbbank","vpbank","sacombank","hdbank","tpbank","seabank",
+    "eximbank","lpbank","vneid","dichvucong","dancu","dancuquocgia","bocongan","congan","momo","zalopay","vnpay","shopee",
+    "lazada","viettel","mobifone","vinaphone","phatnguoi","csgt","baohiemxahoi","bhxh","thuedientu","tongcucthue","evn",
+    "dienluc","bidv","vcb","acb","vib","msb","ocb","shb","gdt"],
+  "ct_keywords": ["vietcombank","vietinbank","agribank","techcombank","mbbank","vpbank","sacombank","hdbank","tpbank",
+    "seabank","eximbank","lpbank","bidv","vneid","dichvucong","dancuquocgia","bocongan","congan","phatnguoi","csgt",
+    "zalopay","vnpay","momo-","shopee","lazada","evn","dienluc","baohiemxahoi","bhxh","thuedientu","tongcucthue","viettel"],
+  "feeds": [
+    {"name": "phishing-database", "url": "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-domains-ACTIVE.txt", "kind": "domains", "license": "MIT"},
+    {"name": "openphish-community", "url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt", "kind": "urls", "license": "OpenPhish community, non-commercial"},
+    {"name": "urlhaus-online", "url": "https://urlhaus.abuse.ch/downloads/text_online/", "kind": "urls", "license": "CC0"},
+    {"name": "phishunt", "url": "https://phishunt.io/feed.txt", "kind": "urls", "license": "free feed"},
+    {"name": "chongluadao", "url": "https://api.chongluadao.vn/v1/blacklist", "kind": "json-urls", "license": "CC0"}
+  ],
+  "ct_logs_max": 4,
+  "ct_entries_per_log": 4096,
+  "nrd_days": 2,
+  "ai_triage_batch": 40,
+  "ai_triage_calls": 3,
+  "ai_deep_checks": 15,
+  "mobile_list_max": 150000
+}
