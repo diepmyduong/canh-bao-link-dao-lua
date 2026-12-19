@@ -1,0 +1,20 @@
+{
+  "updated": "2026-12-19T17:07Z",
+  "mobile_list": 150000,
+  "vn_confirmed": 702,
+  "global_feeds": 386855,
+  "candidates": {
+    "new": 754,
+    "phishing": 700
+  },
+  "feeds": {
+    "phishing-database": 387273,
+    "openphish-community": 283,
+    "urlhaus-online": "lỗi",
+    "phishunt": 790,
+    "chongluadao": "lỗi"
+  },
+  "hunted_domains_scanned": 538002,
+  "community_reports": 0,
+  "ai_provider": "github"
+}
